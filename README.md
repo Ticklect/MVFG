@@ -9,6 +9,24 @@ shader. It runs on ordinary compute shaders: no machine learning, no vendor libr
 It is the frame generator of [LumeGX-RDNA1](https://github.com/gabztoo/LumeGX-RDNA1) 1.0.17, taken out so that other
 programs can use it. It began in ps5-mvfg and came to LumeGX through Larp-Navi: see [Origin](#origin).
 
+## Who made this
+
+Hi, I'm Ticklect. I didn't start MVFG, but I've put a lot of work into it.
+
+Swordpdf made the original for the PS5, Yve brought it to PC, and SonicRaT added it to LumeGX. I picked it up there because
+I wanted frame generation that looks good on my own RX 5700 XT. Around 80% of the lines in LumeGX's version of the shader
+are now mine.
+
+Most of that time went into playing, recording clips, finding what looked wrong and fixing it, over and over:
+
+- a lot less ghosting when you drive fast or turn quickly
+- less flicker, and fewer black specks on roads and around trees
+- the picture holds together better in fast flicks and hard turns
+- rates in small steps, like 1.2x or 2.5x, and Auto, which aims for the frame rate you pick
+
+It isn't perfect, and the [limits](#limits) say what still goes wrong. SonicRaT and gabztoo worked on it in LumeGX too, and
+everyone is credited under [Origin](#origin).
+
 ## How it works
 
 Call the frame before A and the new one B. For each picture asked for, at a moment `t` between 0 (A) and 1 (B):
