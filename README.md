@@ -164,8 +164,9 @@ if you have LumeGX's source.
 
 ## Cards it has run on
 
-**In LumeGX, on real players' PCs.** Logs that players of LumeGX 1.0.17 chose to share show this same generator running on
-110 PCs for about 100 hours of play, each for a minute or more:
+**In LumeGX, on real players' PCs.** These numbers are for the newest version of MVFG only, the one in LumeGX 1.0.17 (released
+29 December 2026) and in this repository. Logs that players chose to share on its first day show it running on 110 PCs for
+about 100 hours of play, each for a minute or more. Older versions ran on many more, and are not counted here.
 
 | Cards | PCs |
 |---|---|
