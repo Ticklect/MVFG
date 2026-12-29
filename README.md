@@ -26,8 +26,8 @@ Most of that time went into playing, recording clips, finding what looked wrong 
 
 It isn't perfect, and the [limits](#limits) say what still goes wrong. SonicRaT and gabztoo worked on it in LumeGX too, and
 everyone is credited under [Origin](#origin).
-
-everything from now on is by a LLM
+-----------------------------------------------------------------------------------------------------------------------------
+Everything from now on is by a LLM
 ## How it works
 
 Call the frame before A and the new one B. For each picture asked for, at a moment `t` between 0 (A) and 1 (B):
