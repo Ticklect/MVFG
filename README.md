@@ -159,7 +159,22 @@ The pictures are the same as LumeGX 1.0.17's, byte for byte, in 15 cases of 6 fr
 no camera, interface, black bars, 10 bit, HDR), on the RX 5700 XT and on WARP. `tools/compare-with-lumegx` repeats that check
 if you have LumeGX's source.
 
-**Tested on nothing else.** Other AMD cards, NVIDIA and Intel should work, but have not been tried with this library.
+## Cards it has run on
+
+**In LumeGX, on real players' PCs.** Logs that players of LumeGX 1.0.17 chose to share show this same generator running on
+110 PCs for about 100 hours of play, each for a minute or more:
+
+| Cards | PCs |
+|---|---|
+| Radeon RX 5000 (RDNA 1): RX 5500, 5500 XT, 5600 XT, 5700, 5700 XT | 96 |
+| Radeon RX 6000: RX 6500 XT, 6600, 6650 XT, 6700 XT, 6900 XT | 6 |
+| NVIDIA: GTX 1050 Ti, 1060, 1080, 1650 SUPER, 1650 Ti, RTX 3070, 5070 Ti | 7 |
+| Not named | 1 |
+
+That shows where it runs, not how good each of them found the picture. No Intel card is among them.
+
+**As this library on its own**, it has been run on an RX 5700 XT and on WARP, with the example and the tests, and not yet
+inside a game.
 
 ## Limits
 
