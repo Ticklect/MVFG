@@ -10,6 +10,9 @@ use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, IDXGIAdapter1, IDXGIFac
 use windows::Win32::System::Threading::{CreateEventW, INFINITE, WaitForSingleObject};
 use windows::core::Interface;
 
+/// Tests on the software adapter take turns: with several at once WARP ends the process with an access violation.
+static SOFTWARE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 pub struct Gpu {
     pub device: ID3D12Device,
     pub name: String,
@@ -17,6 +20,8 @@ pub struct Gpu {
     fence: ID3D12Fence,
     done: std::cell::Cell<u64>,
     messages: Option<ID3D12InfoQueue>,
+    // Last, so that it is let go after everything else here.
+    _turn: Option<std::sync::MutexGuard<'static, ()>>,
 }
 
 pub fn transition(r: &ID3D12Resource, before: D3D12_RESOURCE_STATES, after: D3D12_RESOURCE_STATES) -> D3D12_RESOURCE_BARRIER {
@@ -45,6 +50,7 @@ fn texel(format: DXGI_FORMAT) -> u32 {
 impl Gpu {
     /// The first graphics card, or Windows' software one (WARP). With MVFG_D3D_DEBUG=1 the debug layer is on.
     pub fn new(software: bool) -> Gpu {
+        let turn = software.then(|| SOFTWARE.lock().unwrap_or_else(|e| e.into_inner()));
         // SAFETY: plain creation.
         unsafe {
             let debug = std::env::var_os("MVFG_D3D_DEBUG").is_some();
@@ -62,7 +68,7 @@ impl Gpu {
             let queue = device.CreateCommandQueue(&D3D12_COMMAND_QUEUE_DESC::default()).expect("a queue");
             let fence = device.CreateFence(0, D3D12_FENCE_FLAG_NONE).expect("a fence");
             let messages = if debug { device.cast().ok() } else { None };
-            Gpu { device, name, queue, fence, done: std::cell::Cell::new(0), messages }
+            Gpu { device, name, queue, fence, done: std::cell::Cell::new(0), messages, _turn: turn }
         }
     }
 
