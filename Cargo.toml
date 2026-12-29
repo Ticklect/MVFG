@@ -1,0 +1,29 @@
+[package]
+name = "mvfg"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Frame generation from a game's own motion vectors and depth, for Direct3D 12."
+license-file = "LICENSE"
+readme = "README.md"
+publish = false
+
+[dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi_Common",
+] }
+
+# Compiles the shader with the system's d3dcompiler_47.dll.
+[build-dependencies]
+windows = { version = "0.62.2", features = ["Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D_Fxc"] }
+
+[dev-dependencies]
+png = "0.18"
+windows = { version = "0.62.2", features = ["Win32_Graphics_Dxgi", "Win32_Security", "Win32_System_Threading"] }
+
+# (The synthetic scene is drawn on the processor.)
+[profile.dev]
+opt-level = 2

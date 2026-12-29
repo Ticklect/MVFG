@@ -1,0 +1,68 @@
+MVFG
+Frame generation from a game's own motion vectors and depth, for Direct3D 12
+
+MVFG is free software under the GNU General Public License, version 3 or
+later (see LICENSE). It is a modified version of a part of LumeGX-RDNA1 and
+contains work of these projects, which remains the copyright of its authors:
+
+1. ps5-mvfg (now ps5-fgng) by Swordpdf and contributors, GPL-3.0-or-later
+   https://github.com/Swordpdf/ps5-fgng
+   The original generator, native/m3b3/mvfg.comp.
+
+2. Larp-Navi by kazin1898 and contributors, GPL-3.0-or-later
+   https://github.com/kazin1898/Larp-Navi
+   The port to HLSL and Direct3D 12, by Yve (Omnicrash), commit
+   8f9b63f9fe2ff27cde999b088d75d50dd7e568cf.
+
+3. LumeGX-RDNA1 by the LumeGX contributors (for this code: SonicRaT, Ticklect
+   and gabztoo), GPL-3.0-or-later with the additional terms below
+   https://github.com/gabztoo/LumeGX-RDNA1
+   Version 1.0.17, commit 36f05f5cc0b5e08b2a1464f3119eda99ac70a251.
+
+Taken from LumeGX and changed in December 2026:
+
+  shaders/mvfg.hlsl    from crates/larp-gpu/src/mvfg.hlsl: the passes and rules
+                       for the view through a rifle scope are left out, and the
+                       header is new.
+  src/generator.rs,    from crates/larp-gpu/src/mvfg.rs: a new interface; what
+  src/camera.rs,       belongs to one game or to LumeGX alone is left out.
+  src/generator_tests.rs
+  src/rate.rs          from crates/larp-gpu/src/fgrate.rs: the arithmetic, with
+                       a new interface.
+
+--------------------------------------------------------------------------------
+LumeGX's own notice, from its file NOTICE:
+
+LumeGX
+Copyright (C) 2026 the LumeGX contributors
+https://github.com/gabztoo/LumeGX-RDNA1
+
+LumeGX is free software under the GNU General Public License, version 3 or
+later (see LICENSE). Parts of it come from other projects and remain the
+copyright of their authors (see "Credits & License" in README.md).
+
+This notice covers only the code and documentation written for LumeGX. We
+claim no copyright or other right in any game, its name, trademarks, code or
+content; those belong to their owners. LumeGX contains no game files and is
+not affiliated with or endorsed by any game's developer or publisher.
+
+If you pass on LumeGX or work based on it, keep this notice with it.
+
+Additional Terms - GNU GPL v3, Sections 7(b) and 7(c)
+
+For material copyrighted by the LumeGX contributors:
+
+- Redistributions must preserve the original LumeGX copyright notice and
+  project URL in accompanying legal notices.
+- Modified versions must reasonably and clearly identify their derivation from
+  LumeGX-RDNA1.
+- The origin of LumeGX-authored material must not be misrepresented.
+- Downstream copyright notices must not imply authorship of unmodified
+  upstream material.
+
+These terms do not prohibit modification, redistribution, commercial use,
+independent branding or the exercise of any other rights granted under the GNU
+GPL.
+
+(End of the additional terms. They do not cover the parts that come from other
+projects, which stay under their authors' own terms.)

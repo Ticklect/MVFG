@@ -1,0 +1,24 @@
+# A check for those who have LumeGX's source beside this: does its MVFG still give the same pictures? No part of the
+# library or of its tests. LUMEGX_DIR is LumeGX's folder:
+#   LUMEGX_DIR=C:/path/to/LumeGX-RDNA1 cargo run --release
+[package]
+name = "compare-with-lumegx"
+version = "0.0.0"
+edition = "2024"
+license-file = "../../LICENSE"
+publish = false
+
+[workspace]
+
+[dependencies]
+mvfg = { path = "../.." }
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Security",
+    "Win32_System_Threading",
+] }
