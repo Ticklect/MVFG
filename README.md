@@ -13,9 +13,9 @@ programs can use it. It began in ps5-mvfg and came to LumeGX through Larp-Navi: 
 
 Hi, I'm Ticklect. I didn't start MVFG, but I've put a lot of work into it.
 
-Swordpdf made the original for the PS5, Yve brought it to PC, and SonicRaT added it to LumeGX. I picked it up there because
-I wanted frame generation that looks good on my own RX 5700 XT. Around 80% of the lines in LumeGX's version of the shader
-are now mine.
+Swordpdf made the original for the PS5, Yve brought it to PC, and SonicRaT added it to LumeGX. I picked it up there, and the
+biggest reason was the people who use LumeGX: I wanted it to look better for them. Around 80% of the lines in LumeGX's
+version of the shader are now mine.
 
 Most of that time went into playing, recording clips, finding what looked wrong and fixing it, over and over:
 
