@@ -62,6 +62,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             far: FAR,
             depth_inverted: true,
             camera: Camera::from_view_projection(&scene.view_projection(time, aspect), &scene.view_projection(time - STEP, aspect)),
+            color_is_without_ui: true,
             letterbox_rows: 0,
             reset: n == 0,
         };

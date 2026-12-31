@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released
+
+The changes of LumeGX's pull request 408, "MVFG: a cleaner character, less ghosting and whole water".
+
+- Less ghosting in turns and fast motion, fewer dots and doubled limbs on the character, water that breaks up less.
+- New: `Frame::color_is_without_ui`, for games that show their interface some other way than in the picture.
+- The tests run on the graphics card by default. Windows' software adapter (WARP) may not get through the larger shader.
+
 ## 0.1.0 (not released)
 
 First version, taken from LumeGX-RDNA1 1.0.17 (commit 36f05f5). The pictures are the same as LumeGX's.

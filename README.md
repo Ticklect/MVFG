@@ -6,8 +6,8 @@ You give it each frame a game renders, with its depth, motion vectors and camera
 It writes compute work into your command list that makes those pictures. It is a small Rust library with one HLSL
 shader. It runs on ordinary compute shaders: no machine learning, no vendor library, no optical flow.
 
-It is the frame generator of [LumeGX-RDNA1](https://github.com/gabztoo/LumeGX-RDNA1) 1.0.17, taken out so that other
-programs can use it. It began in ps5-mvfg and came to LumeGX through Larp-Navi: see [Origin](#origin).
+It is the frame generator of [LumeGX-RDNA1](https://github.com/gabztoo/LumeGX-RDNA1) 1.0.17 with the changes of
+[pull request 408](https://github.com/gabztoo/LumeGX-RDNA1/pull/408) there, taken out so that other programs can use it. It began in ps5-mvfg and came to LumeGX through Larp-Navi: see [Origin](#origin).
 
 ## Who made this
 
@@ -103,6 +103,7 @@ fn generate(
         far: f32::INFINITY,
         depth_inverted: true,
         camera: Camera::from_view_projection(&game.view_projection[0], &game.view_projection[1]),
+        color_is_without_ui: false,
         letterbox_rows: 0,
         reset: game.cut,
     };
@@ -131,19 +132,22 @@ You need 64-bit Windows and Rust 1.88 or newer with the MSVC toolchain. `build.r
 ```text
 cargo run --release --example moving_scene
 cargo run --release --example moving_scene -- 1920x1080
-cargo run --release --example moving_scene -- --software      (no graphics card needed)
+cargo run --release --example moving_scene -- --software      (no graphics card needed, but see below)
 ```
 
 It draws a small moving scene, generates the picture halfway between frames, and compares it with the true picture of that
 moment. The real frames, the generated one, the true one and the difference are written as PNG files into `out`.
 
 ```text
-cargo test                                    (on Windows' software adapter, WARP)
-MVFG_TEST_ON=card cargo test                  (on the graphics card)
+cargo test                                    (on the graphics card)
+MVFG_TEST_ON=software cargo test              (on Windows' software adapter, WARP; see below)
 MVFG_D3D_DEBUG=1 cargo test                   (with Direct3D's debug layer; needs "Graphics Tools")
 ```
 
-These two are environment variables; in PowerShell write `$env:MVFG_TEST_ON = "card"` first.
+These two are environment variables; in PowerShell write `$env:MVFG_TEST_ON = "software"` first.
+
+**WARP is not dependable with this version.** One of the shaders has grown so large that WARP may take many minutes over it,
+or not finish. Use a graphics card.
 
 ## Measured
 
@@ -152,20 +156,21 @@ On a Radeon RX 5700 XT (Windows 11), with the example's scene and depth and moti
 | Picture | GPU time for one generated picture | Mean difference from the true picture (of 255) | Two frames blended, for comparison |
 |---|---|---|---|
 | 1280x720 | 2.4 ms | 0.27 to 0.30 | 3.57 to 3.77 |
-| 1920x1080 | 4.8 ms | 0.22 to 0.23 | 3.63 to 3.84 |
-| 2560x1440 | 8.2 ms | 0.20 | 3.65 to 3.86 |
+| 1920x1080 | 4.7 ms | 0.22 to 0.23 | 3.63 to 3.84 |
+| 2560x1440 | 7.9 ms | 0.20 | 3.65 to 3.86 |
 
 The time is the median of 7 frames, at 2x. The scene is simple and its motion vectors are exact, so **this error figure says
 that the library works, not how good it looks in a game**.
 
-The pictures are the same as LumeGX 1.0.17's, byte for byte, in 15 cases of 6 frames each (2x and 4x, fast motion, hard turns,
-no camera, interface, black bars, 10 bit, HDR), on the RX 5700 XT and on WARP. `tools/compare-with-lumegx` repeats that check
-if you have LumeGX's source.
+The pictures are the same as those of LumeGX with pull request 408, byte for byte, in 15 of 16 cases of 6 frames each (2x and
+4x, fast motion, hard turns, no camera, interface, black bars, 10 bit, HDR), on the RX 5700 XT. In the other one, fast motion
+with noise added to everything, about 50 of 25 million bytes may change from run to run, in LumeGX's as in this one.
+`tools/compare-with-lumegx` repeats that check if you have LumeGX's source.
 
 ## Cards it has run on
 
-**In LumeGX, on real players' PCs.** These numbers are for the newest version of MVFG only, the one in LumeGX 1.0.17 (released
-29 December 2026) and in this repository. Logs that players chose to share on its first day show it running on 110 PCs for
+**In LumeGX, on real players' PCs.** These numbers are for the version in LumeGX 1.0.17 (released
+29 December 2026), the one before the changes of pull request 408, which have been played with on an RX 5700 XT. Logs that players chose to share on its first day show it running on 110 PCs for
 about 100 hours of play, each for a minute or more. Older versions ran on many more, and are not counted here.
 
 | Cards | PCs |
@@ -177,7 +182,7 @@ about 100 hours of play, each for a minute or more. Older versions ran on many m
 
 That shows where it runs, not how good each of them found the picture. No Intel card is among them.
 
-**As this library on its own**, it has been run on an RX 5700 XT and on WARP, with the example and the tests, and not yet
+**As this library on its own**, it has been run on an RX 5700 XT, with the example and the tests, and not yet
 inside a game.
 
 ## Limits
@@ -211,7 +216,8 @@ This code is the work of several projects. Oldest first:
    rewritten and extended by **Ticklect** and **SonicRaT**, with work by **gabztoo**. The rate logic was written there.
 
 This library was taken from LumeGX 1.0.17,
-[commit 36f05f5](https://github.com/gabztoo/LumeGX-RDNA1/commit/36f05f5cc0b5e08b2a1464f3119eda99ac70a251). New here are the
+[commit 36f05f5](https://github.com/gabztoo/LumeGX-RDNA1/commit/36f05f5cc0b5e08b2a1464f3119eda99ac70a251), and has the changes
+of [pull request 408](https://github.com/gabztoo/LumeGX-RDNA1/pull/408) by Ticklect. New here are the
 interface around it, the synthetic scene, the example and most of the tests.
 
 ps5-mvfg describes its generator as its own design that borrows ideas from AMD's FSR 3 (widening motion, a mask for hidden

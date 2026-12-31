@@ -132,6 +132,8 @@ struct Case {
     times: &'static [f32],
     camera: bool,
     ui: bool,
+    /// The interface is said to be on a plane of its own.
+    apart: bool,
     bars: u32,
     inverted: bool,
     /// Noise in the picture, the depth and the vectors, so that rules that seldom count do.
@@ -236,6 +238,7 @@ fn compare(gpu: &Gpu, case: &Case) -> (usize, usize, usize, u8) {
             far: FAR,
             depth_inverted: case.inverted,
             camera,
+            color_is_without_ui: case.apart,
             letterbox_rows: case.bars,
             reset,
         };
@@ -247,6 +250,7 @@ fn compare(gpu: &Gpu, case: &Case) -> (usize, usize, usize, u8) {
             vectors: &motion,
             picture: &picture,
             hudless: bare.as_ref(),
+            apart: case.apart,
             outputs: &outputs[1],
             phases: Some(case.times),
             bars: case.bars,
@@ -289,6 +293,7 @@ fn main() {
         times: &[0.5],
         camera: true,
         ui: false,
+        apart: false,
         bars: 0,
         inverted: true,
         noise: false,
@@ -307,6 +312,7 @@ fn main() {
         Case { name: "a hard turn, no motion vectors", scene: flick, times: &[0.3, 0.7], lost: true, ..plain },
         Case { name: "without the camera", camera: false, noise: true, ..plain },
         Case { name: "with an interface", ui: true, noise: true, ..plain },
+        Case { name: "an interface on its own plane", apart: true, scene: fast, noise: true, ..plain },
         Case { name: "with black bars", bars: 60, scene: fast, ..plain },
         Case { name: "depth not inverted", inverted: false, noise: true, ..plain },
         Case { name: "a cut", cut: true, ..plain },
