@@ -43,7 +43,7 @@ fn a_key_is_never_a_hole_and_depth_goes_before_speed_and_place() {
 /// among them): each place holds the motion of the texel with the greatest key, in each of several runs.
 #[test]
 fn of_texels_alike_the_same_one_always_wins() {
-    let gpu = gpu::Gpu::new(std::env::var("MVFG_TEST_ON").as_deref() != Ok("card"));
+    let gpu = gpu::Gpu::new(std::env::var("MVFG_TEST_ON").as_deref() == Ok("software"));
     // Halves and what they are: motions of a length from 5 to under 6, two depths of one step.
     let half = |v: f32| match v {
         0.0 => 0u16,
@@ -101,7 +101,9 @@ fn of_texels_alike_the_same_one_always_wins() {
     let data: Vec<u8> = (0..W * H).flat_map(|i| bytes(texel(i % W, i / W))).collect();
     let dilated = gpu.upload(size, WORK_FORMAT, &data, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
     let level = gpu.output(size, WORK_FORMAT);
-    // u0 the dilated motion, u1 the keys, u2 level 0; the others are not touched by these passes.
+    // (The levels after it are other textures: what goes with a texel is kept in the next one.)
+    let next = gpu.output(size, WORK_FORMAT);
+    // u0 the dilated motion, u1 the keys, u2 level 0, u3 the next.
     // SAFETY: live resources and slots of the generator's heap, whose handles are asked for.
     let table = unsafe {
         let slot = |n: u32| D3D12_CPU_DESCRIPTOR_HANDLE { ptr: g.views.GetCPUDescriptorHandleForHeapStart().ptr + (n * g.step) as usize };
@@ -113,7 +115,8 @@ fn of_texels_alike_the_same_one_always_wins() {
         };
         (0..SRVS).for_each(|n| g.device.CreateShaderResourceView(None::<&ID3D12Resource>, Some(&empty), slot(n)));
         for n in SRVS..TABLE {
-            g.device.CreateUnorderedAccessView(if n == SRVS { &dilated } else { &level }, None::<&ID3D12Resource>, None, slot(n));
+            let of = if n == SRVS { &dilated } else if n == SRVS + 2 { &level } else { &next };
+            g.device.CreateUnorderedAccessView(of, None::<&ID3D12Resource>, None, slot(n));
         }
         let keys = D3D12_UNORDERED_ACCESS_VIEW_DESC {
             Format: DXGI_FORMAT_R32_UINT,

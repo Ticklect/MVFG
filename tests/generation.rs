@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Pictures of the synthetic scene, on Windows' software adapter; with MVFG_TEST_ON=card on the graphics card.
+//! Pictures of the synthetic scene, on the graphics card; with MVFG_TEST_ON=software on Windows' software adapter.
 
 mod common;
 
@@ -33,7 +33,7 @@ struct Extras<'a> {
 
 impl Stage {
     fn new(format: DXGI_FORMAT) -> Stage {
-        let gpu = Gpu::new(std::env::var("MVFG_TEST_ON").as_deref() != Ok("card"));
+        let gpu = Gpu::new(std::env::var("MVFG_TEST_ON").as_deref() == Ok("software"));
         let generator = FrameGenerator::new(&gpu.device, Config { size: SIZE, format, max_render_size: RENDER }).expect("a generator");
         let outputs = (0..3).map(|_| gpu.output(SIZE, format)).collect();
         Stage { gpu, generator, format, outputs, render: RENDER }
@@ -61,6 +61,7 @@ impl Stage {
             far: FAR,
             depth_inverted: true,
             camera: Camera::from_view_projection(&at(n as f32), &at(n as f32 - 1.0)).filter(|_| !extras.no_camera),
+            color_is_without_ui: false,
             letterbox_rows: extras.letterbox_rows,
             reset: extras.reset,
         };
@@ -289,6 +290,7 @@ fn what_does_not_fit_is_refused_in_words() {
         far: f32::INFINITY,
         depth_inverted: true,
         camera: None,
+        color_is_without_ui: false,
         letterbox_rows: 0,
         reset: false,
     };

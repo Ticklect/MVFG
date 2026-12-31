@@ -63,6 +63,7 @@ const F_OLDER: u32 = 16384;
 const F_CURVE: u32 = 65536;
 const F_PANES: u32 = 524_288;
 const F_ROAD: u32 = 2_097_152;
+const F_APART: u32 = 8_388_608;
 
 /// What failed, in words.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -103,6 +104,9 @@ pub struct Frame<'a> {
     /// The same picture with the interface over it, if `color` is without: the interface is put, unmoved, over the
     /// generated pictures. The two must differ by the interface alone.
     pub color_with_ui: Option<&'a ID3D12Resource>,
+    /// `color` has no interface in it, and `color_with_ui` is not given: the game shows its interface some other way. Some
+    /// rules for things that move by themselves then do more. With `color_with_ui` it makes no difference.
+    pub color_is_without_ui: bool,
     /// The depth, in a format whose first channel is it (`R32_FLOAT`, or a typeless depth format).
     pub depth: &'a ID3D12Resource,
     /// The motion vectors, in the first two channels: from a point of this frame to where it was in the one before.
@@ -249,7 +253,7 @@ fn read_format(format: DXGI_FORMAT) -> DXGI_FORMAT {
 /// the shader).
 fn keys_more(render: [u32; 2], size: [u32; 2]) -> u32 {
     let blocks = |s: [u32; 2], of: u32| s[0].div_ceil(of) * s[1].div_ceil(of);
-    1 + 24 + 2 * (2 * blocks(render, 8) + 2 * blocks(size, 8) + blocks(size, 16)) + blocks(render, 2) + 1 + 4 * blocks(size, 8)
+    1 + 24 + 2 * (2 * blocks(render, 8) + 2 * blocks(size, 8) + blocks(size, 16)) + blocks(render, 2) + 1 + 4 * blocks(size, 8) + 1
 }
 
 /// The vectors' scale, to pixels of the depth.
@@ -517,6 +521,9 @@ impl FrameGenerator {
         }
         if f.color_with_ui.is_some() {
             flags |= F_BARE;
+        }
+        if f.color_with_ui.is_some() || f.color_is_without_ui {
+            flags |= F_APART;
         }
         // Its way from each frame to the other.
         let way = f.camera.and_then(|c| Way::new(&c.from_previous));

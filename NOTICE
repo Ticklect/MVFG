@@ -17,7 +17,8 @@ contains work of these projects, which remains the copyright of its authors:
 3. LumeGX-RDNA1 by the LumeGX contributors (for this code: SonicRaT, Ticklect
    and gabztoo), GPL-3.0-or-later with the additional terms below
    https://github.com/gabztoo/LumeGX-RDNA1
-   Version 1.0.17, commit 36f05f5cc0b5e08b2a1464f3119eda99ac70a251.
+   Version 1.0.17, commit 36f05f5cc0b5e08b2a1464f3119eda99ac70a251, with pull
+   request 408 by Ticklect, commit c66a65dc3e49987f89ab8fbada185c012011c020.
 
 Taken from LumeGX and changed in December 2026:
 
